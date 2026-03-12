@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Siddharth Balaji — Product Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:#f5f0e8; --warm:#faf8f4; --ink:#1a1612;
+      --ink-mid:#3d3530; --ink-light:#7a6f65;
+      --accent:#c4622d; --accent-l:#e8a87c;
+      --gold:#b89a5e; --border:rgba(26,22,18,.1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--warm);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;}
+    a,button,input,select,textarea,[role="button"]{cursor:none!important;}
+    #cur{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .2s;}
+    #ring{width:32px;height:32px;border:1px solid rgba(196,98,45,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all .3s cubic-bezier(.175,.885,.32,1.275);}
+    body.hov #cur{transform:scale(1.8);}body.hov #ring{transform:scale(1.5);border-color:rgba(196,98,45,.25);}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:28px 60px;transition:all .5s;}
+    nav.sc{background:rgba(250,248,244,.93);backdrop-filter:blur(24px);padding:18px 60px;border-bottom:1px solid var(--border);}
+    .nlogo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+    .nlogo-img{width:38px;height:38px;border-radius:8px;background:var(--ink);overflow:hidden;flex-shrink:0;}
+    .nlogo-img img{width:100%;height:100%;object-fit:cover;}
+    .nlogo-txt{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--ink);letter-spacing:.02em;line-height:1.1;}
+    .nlogo-txt span{display:block;font-size:11px;font-weight:400;font-family:'DM Mono',monospace;color:var(--ink-light);letter-spacing:.12em;text-transform:uppercase;}
+    .nlinks{display:flex;gap:36px;list-style:none;}
+    .nlinks a{font-size:13px;font-weight:500;color:var(--ink-light);text-decoration:none;letter-spacing:.04em;transition:color .3s;position:relative;}
+    .nlinks a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s;}
+    .nlinks a:hover{color:var(--accent-l);}.nlinks a:hover::after{width:100%;}
+    .ncta{color:var(--warm)!important;background:var(--ink);padding:10px 22px;border-radius:100px;text-decoration:none;font-size:13px!important;font-weight:500!important;transition:all .3s!important;}
+    .ncta:hover{background:var(--accent)!important;}.ncta::after{display:none!important;}
+
+    .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+    .hl{display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 80px 60px;position:relative;z-index:1;background:var(--cream);}
+    .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px;opacity:0;animation:fu .9s ease .2s forwards;}
+    .eyebrow-line{width:32px;height:1px;background:var(--accent);}
+    .eyebrow-txt{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;}
+    .htitle{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,6.5vw,100px);font-weight:300;line-height:.92;letter-spacing:-.02em;color:var(--ink);margin-bottom:32px;opacity:0;animation:fu .9s ease .35s forwards;}
+    .htitle em{font-style:italic;color:var(--accent);font-weight:300;}
+    .hdesc{font-size:16px;line-height:1.75;color:var(--ink-light);max-width:400px;font-weight:300;margin-bottom:44px;opacity:0;animation:fu .9s ease .5s forwards;}
+    .hactions{display:flex;align-items:center;gap:20px;opacity:0;animation:fu .9s ease .65s forwards;}
+    .btn-ink{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--warm);padding:14px 28px;border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;transition:all .35s;}
+    .btn-ink:hover{background:var(--accent);transform:translateY(-2px);}
+    .btn-ghost{font-size:14px;font-weight:500;color:var(--ink-mid);text-decoration:none;border-bottom:1px solid rgba(26,22,18,.2);padding-bottom:2px;transition:all .3s;}
+    .btn-ghost:hover{color:var(--accent);border-color:var(--accent);}
+    .hr{position:relative;overflow:hidden;background:var(--ink);}
+    .hr-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:120px 56px 80px;}
+    .logo-bg{width:160px;height:160px;opacity:.08;position:absolute;bottom:48px;right:40px;}
+    .logo-bg img{width:100%;filter:invert(1);}
+    .roles{display:flex;flex-direction:column;gap:8px;opacity:0;animation:fl .9s ease .8s forwards;}
+    .role-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:8px 16px;width:fit-content;font-size:13px;color:rgba(255,255,255,.7);font-family:'DM Mono',monospace;letter-spacing:.06em;}
+    .rdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+    .hstats{display:flex;flex-direction:column;gap:20px;opacity:0;animation:fl .9s ease 1s forwards;}
+    .hstat{border-top:1px solid rgba(255,255,255,.1);padding-top:16px;}
+    .hsn{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--warm);line-height:1;margin-bottom:4px;}
+    .hsl{font-size:12px;color:rgba(255,255,255,.4);font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;}
+
+    .marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--cream);overflow:hidden;padding:14px 0;}
+    .mtrack{display:flex;width:max-content;animation:marquee 30s linear infinite;}
+    .mi{display:flex;align-items:center;gap:16px;padding:0 32px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-light);white-space:nowrap;letter-spacing:.08em;text-transform:uppercase;}
+    .md{width:3px;height:3px;border-radius:50%;background:var(--accent);}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    section{padding:110px 60px;}
+    .stag{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+    .sline{width:28px;height:1px;background:var(--accent);}
+    .stxt{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;}
+    .stitle{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4vw,62px);font-weight:300;color:var(--ink);line-height:1.05;letter-spacing:-.02em;}
+    .stitle em{font-style:italic;color:var(--accent);}
+    .sdesc{font-size:16px;line-height:1.75;color:var(--ink-light);font-weight:300;max-width:500px;}
+
+    .about-sec{background:var(--warm);}
+    .agrid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:60px;}
+    .aquote{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;font-style:italic;line-height:1.55;color:var(--ink-mid);border-left:2px solid var(--accent);padding-left:28px;margin-bottom:36px;}
+    .abody{font-size:16px;line-height:1.85;color:var(--ink-light);font-weight:300;margin-bottom:32px;}
+    .acontacts{display:flex;flex-direction:column;gap:12px;}
+    .acrow{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--ink-mid);text-decoration:none;transition:color .3s;}
+    .acrow:hover{color:var(--accent);}
+    .acico{width:34px;height:34px;border-radius:8px;background:var(--cream);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+    .traits{display:flex;flex-direction:column;gap:0;}
+    .trow{display:flex;align-items:flex-start;gap:20px;padding:24px 0;border-bottom:1px solid var(--border);transition:all .3s;}
+    .trow:first-child{border-top:1px solid var(--border);}
+    .trow:hover .tnum{color:var(--accent);}
+    .tnum{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-light);letter-spacing:.1em;padding-top:4px;min-width:28px;transition:color .3s;}
+    .tname{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+    .tdesc{font-size:14px;line-height:1.65;color:var(--ink-light);font-weight:300;}
+
+    .exp-sec{background:var(--cream);}
+    .elist{margin-top:60px;}
+    .eitem{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--border);position:relative;transition:all .4s;}
+    .eitem:first-child{border-top:1px solid var(--border);}
+    .eitem:hover{padding-left:16px;}
+    .eitem::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .4s;}
+    .eitem:hover::before{transform:scaleY(1);}
+    .edate{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-light);letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase;}
+    .eco{font-size:13px;font-weight:500;color:var(--accent);margin-bottom:4px;}
+    .etype{display:inline-flex;background:rgba(196,98,45,.08);border:1px solid rgba(196,98,45,.2);border-radius:100px;padding:3px 10px;font-size:10px;color:var(--accent);font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;}
+    .erole{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--ink);margin-bottom:14px;letter-spacing:-.01em;}
+    .ebullets{display:flex;flex-direction:column;gap:10px;list-style:none;margin-bottom:20px;}
+    .ebullets li{display:flex;gap:12px;font-size:15px;line-height:1.65;color:var(--ink-light);font-weight:300;}
+    .ebullets li::before{content:'→';color:var(--accent);flex-shrink:0;font-size:14px;margin-top:2px;}
+    .etags{display:flex;flex-wrap:wrap;gap:8px;}
+    .etag{font-family:'DM Mono',monospace;font-size:11px;padding:5px 12px;border-radius:100px;background:rgba(26,22,18,.06);color:var(--ink-mid);letter-spacing:.06em;border:1px solid var(--border);}
+
+    .skills-sec{background:var(--ink);}
+    .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:60px;border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden;}
+    .sgroup{background:var(--ink);padding:36px 32px;transition:background .3s;}
+    .sgroup:hover{background:rgba(255,255,255,.03);}
+    .sgico{font-size:28px;margin-bottom:16px;}
+    .sgtitle{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--warm);margin-bottom:20px;}
+    .spills{display:flex;flex-wrap:wrap;gap:8px;}
+    .spill{font-size:12px;font-family:'DM Mono',monospace;padding:5px 12px;border-radius:100px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.65);letter-spacing:.05em;transition:all .3s;}
+    .spill:hover{background:rgba(196,98,45,.15);border-color:rgba(196,98,45,.4);color:var(--accent-l);}
+
+    .edu-sec{background:var(--warm);}
+    .ecards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px;}
+    .ecard{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:36px;position:relative;overflow:hidden;transition:all .4s;}
+    .ecard:hover{border-color:var(--accent);transform:translateY(-4px);}
+    .ecard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+    .ecard:hover::before{transform:scaleX(1);}
+    .edico{width:48px;height:48px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:22px;}
+    .edschool{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+    .eddeg{font-size:14px;color:var(--ink-light);font-weight:300;margin-bottom:10px;}
+    .eddate{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.1em;}
+    .ednote{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;line-height:1.6;color:var(--ink-light);font-weight:300;}
+
+    .contact-sec{background:var(--ink);text-align:center;position:relative;overflow:hidden;padding:110px 60px;}
+    .contact-sec::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(196,98,45,.1) 0%,transparent 65%);border-radius:50%;}
+    .contact-sec .stag{justify-content:center;}
+    .contact-sec .sline{background:var(--accent-l);}
+    .contact-sec .stxt{color:var(--accent-l);}
+    .contact-sec .stitle{color:var(--warm);margin-bottom:16px;}
+    .ccards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;margin-top:52px;}
+    .cc{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px 26px;text-decoration:none;color:rgba(255,255,255,.8);font-size:14px;transition:all .35s;}
+    .cc:hover{background:rgba(196,98,45,.12);border-color:rgba(196,98,45,.4);color:var(--warm);transform:translateY(-3px);}
+    .ccico{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:18px;}
+    .ccsub{font-size:11px;color:rgba(255,255,255,.35);margin-bottom:2px;font-family:'DM Mono',monospace;letter-spacing:.08em;}
+
+    footer{background:var(--cream);border-top:1px solid var(--border);padding:28px 60px;display:flex;justify-content:space-between;align-items:center;}
+    .flogo{width:30px;height:30px;border-radius:6px;background:var(--ink);overflow:hidden;}
+    .flogo img{width:100%;height:100%;object-fit:cover;}
+    .ftxt{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-light);letter-spacing:.06em;}
+
+    /* ── LULU Branding Section ─────────────────────────────── */
+    .lulu-sec{background:var(--ink);position:relative;overflow:hidden;}
+    .lulu-sec::before{content:'';position:absolute;top:-120px;right:-80px;width:560px;height:560px;background:radial-gradient(circle,rgba(196,98,45,.08) 0%,transparent 68%);border-radius:50%;pointer-events:none;animation:driftA 9s ease-in-out infinite alternate;}
+    .lulu-sec::after{content:'';position:absolute;bottom:-60px;left:5%;width:400px;height:400px;background:radial-gradient(circle,rgba(184,154,94,.06) 0%,transparent 68%);border-radius:50%;pointer-events:none;animation:driftB 11s ease-in-out infinite alternate;}
+    @keyframes driftA{from{transform:translate(0,0);}to{transform:translate(-28px,36px);}}
+    @keyframes driftB{from{transform:translate(0,0);}to{transform:translate(28px,-28px);}}
+    /* 3-col grid — mirrors .sgrid */
+    .lulu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:60px;border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden;}
+    .lulu-col{background:var(--ink);padding:40px 32px;display:flex;flex-direction:column;align-items:center;gap:20px;transition:background .3s;position:relative;}
+    .lulu-col:hover{background:rgba(255,255,255,.03);}
+    /* arrow connector between col 1→2 and col 2→3 */
+    .lulu-col:not(:last-child)::after{content:'';position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:1px;height:60%;background:rgba(255,255,255,.06);}
+    /* step badge */
+    .lcol-num{font-family:'DM Mono',monospace;font-size:9px;color:rgba(255,255,255,.28);letter-spacing:.15em;text-transform:uppercase;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:3px 10px;}
+    /* glyph image */
+    .lcol-img{width:100px;height:100px;object-fit:contain;opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1);}
+    .lulu-col.drawn .lcol-img{opacity:1;}
+    .lulu-col.drawn.d1-lulu .lcol-img{transition-delay:.15s;}
+    .lulu-col.drawn.d2-lulu .lcol-img{transition-delay:.55s;}
+    .lulu-col.drawn.d3-lulu .lcol-img{transition-delay:.95s;}
+    /* arrow between cols — SVG overlay */
+    .lcol-arrow{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0;}.rot-arc-svg{overflow:visible;}
+    .rot-badge{font-family:'DM Mono',monospace;font-size:9px;color:rgba(196,98,45,.9);letter-spacing:.1em;background:rgba(196,98,45,.1);border:1px solid rgba(196,98,45,.28);border-radius:100px;padding:3px 10px;animation:rotateBadge 3.5s ease-in-out infinite;}
+    @keyframes rotateBadge{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+    .rot-arc{stroke-dasharray:120;stroke-dashoffset:120;transition:none;}
+    .rot-arc.drawn{animation:drawArc 1s cubic-bezier(.22,1,.36,1) forwards;}
+    @keyframes drawArc{to{stroke-dashoffset:0;}}
+    .arc-delay{animation-delay:.9s;}
+    /* text */
+    .lcol-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--warm);letter-spacing:-.01em;text-align:center;line-height:1.2;}
+    .lcol-body{font-size:13px;line-height:1.8;color:rgba(255,255,255,.42);font-weight:300;text-align:center;}
+    .lcol-body strong{color:var(--accent-l);font-weight:500;}
+    /* result col accent border top */
+    .lulu-col.lc-result{border-top:1px solid rgba(232,168,124,.18);}
+    .lulu-col.lc-result .lcol-title{color:var(--accent-l);}
+    /* shimmer on result col */
+    .lulu-col.lc-result::before{content:'';position:absolute;top:0;left:-200%;height:1px;width:400%;background:linear-gradient(90deg,transparent,rgba(232,168,124,.6),transparent);animation:shimmerSlide 3.2s ease-in-out infinite 2s;}
+    @keyframes shimmerSlide{0%{transform:translateX(-50%);}100%{transform:translateX(50%);}}
+    /* responsive */
+    @media(max-width:860px){.lulu-grid{grid-template-columns:1fr;}}
+    @media(max-width:480px){.lulu-col{padding:28px 20px;}.lcol-img{width:80px;height:80px;}}
+    @keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    @keyframes fl{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+    .rv{opacity:0;transform:translateY(36px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);}
+    .rv.in{opacity:1;transform:none;}
+    .d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+
+     @media(max-width:960px){
+  /* restore normal cursor on touch/mobile */
+  body,a,button,input,select,textarea,[role="button"]{cursor:auto!important;}
+  #cur,#ring{display:none!important;}
+
+  nav,nav.sc{padding:16px 20px;}
+  .nlinks{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hl{padding:72px 20px 44px;}   /* ← was 88px, now 72px — closes the nav gap */
+  .hr{display:none;}
+  section{padding:52px 20px;}
+  .contact-sec{padding:52px 20px;}
+  .agrid{grid-template-columns:1fr;gap:28px;margin-top:32px;}
+  .aquote{font-size:20px;margin-bottom:22px;}
+  .abody{margin-bottom:20px;}
+  .elist{margin-top:32px;}
+  .eitem{grid-template-columns:1fr;gap:8px;padding:24px 0;}
+  .erole{font-size:21px;}
+  .sgrid{grid-template-columns:1fr;gap:1px;margin-top:32px;}
+  .sgroup{padding:24px 20px;}
+  .ecards{grid-template-columns:1fr;gap:16px;margin-top:32px;}
+  .ecard{padding:24px 20px;}
+  .ccards{gap:12px;margin-top:32px;}
+  .cc{padding:14px 18px;}
+  .traits{margin-top:0;}
+  .trow{padding:16px 0;}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:20px;}
+  .stitle{font-size:clamp(30px,8vw,44px);}
+  .htitle{font-size:clamp(46px,11vw,70px);}
+  .hdesc{margin-bottom:28px;}
+  .hactions{gap:14px;}
+}
+
+/* ── sm: 480–639px (large phones / landscape) ───────────── */
+    @media(min-width:480px) and (max-width:639px){
+      body,a,button,input,select,textarea,[role="button"]{cursor:auto!important;}
+      #cur,#ring{display:none!important;}
+
+      nav,nav.sc{padding:14px 24px;}
+      .nlinks{display:none;}
+      section{padding:60px 24px;}
+      .contact-sec{padding:60px 24px;}
+      footer{padding:20px 24px;flex-direction:column;gap:10px;text-align:center;}
+      .hero{grid-template-columns:1fr;height:20px;}
+      .hl{padding:76px 24px 48px;display:grid;}
+      .hr{display:none;}
+      .htitle{font-size:clamp(46px,11vw,68px);}
+      .stitle{font-size:clamp(32px,7.5vw,46px);}
+      .hdesc{font-size:15px;margin-bottom:28px;}
+      .hactions{gap:14px;flex-wrap:wrap;}
+      .agrid{grid-template-columns:1fr;gap:28px;margin-top:32px;}
+      .aquote{font-size:19px;margin-bottom:20px;}
+      .abody{font-size:15px;margin-bottom:20px;}
+      .elist{margin-top:32px;}
+      .eitem{grid-template-columns:1fr;gap:8px;padding:24px 0;}
+      .erole{font-size:21px;}
+      .ebullets li{font-size:14px;}
+      .sgrid{grid-template-columns:1fr;margin-top:32px;}
+      .sgroup{padding:22px 18px;}
+      .ecards{grid-template-columns:1fr;gap:14px;margin-top:32px;}
+      .ecard{padding:22px 18px;}
+      .ccards{flex-direction:column;gap:10px;margin-top:28px;}
+      .cc{padding:14px 16px;}
+      .traits{margin-top:0;}
+      .trow{padding:16px 0;}
+      .tname{font-size:18px;}
+    }
+
+    /* ── xs: 0–479px (small phones) ─────────────────────────── */
+    @media(max-width:479px){
+      body,a,button,input,select,textarea,[role="button"]{cursor:auto!important;}
+      #cur,#ring{display:none!important;}
+
+      nav,nav.sc{padding:14px 16px;}
+      .nlinks{display:none;}
+      .nlogo-txt{font-size:15px;}
+      section{padding:48px 16px;}
+      .contact-sec{padding:48px 16px;}
+      footer{padding:18px 16px;flex-direction:column;gap:8px;text-align:center;}
+      .hero{grid-template-columns:1fr;height:20px;}
+      .hl{padding:72px 16px 40px;display:grid;}
+      .hr{display:none;}
+      .htitle{font-size:clamp(40px,12.5vw,58px);margin-bottom:20px;}
+      .stitle{font-size:clamp(28px,8.5vw,40px);}
+      .hdesc{font-size:14px;line-height:1.7;margin-bottom:24px;}
+      .hactions{flex-direction:column;align-items:flex-start;gap:14px;}
+      .btn-ink{padding:12px 22px;font-size:13px;}
+      .btn-ghost{font-size:13px;}
+      .eyebrow-txt{font-size:10px;}
+      .agrid{grid-template-columns:1fr;gap:24px;margin-top:28px;}
+      .aquote{font-size:18px;padding-left:18px;margin-bottom:18px;}
+      .abody{font-size:14px;line-height:1.75;margin-bottom:18px;}
+      .acrow{font-size:13px;}
+      .elist{margin-top:28px;}
+      .eitem{grid-template-columns:1fr;gap:6px;padding:20px 0;}
+      .erole{font-size:19px;margin-bottom:10px;}
+      .ebullets li{font-size:13px;gap:8px;}
+      .etag{font-size:10px;padding:4px 10px;}
+      .sgrid{grid-template-columns:1fr;margin-top:28px;}
+      .sgroup{padding:20px 16px;}
+      .sgico{font-size:22px;margin-bottom:12px;}
+      .sgtitle{font-size:17px;margin-bottom:14px;}
+      .spill{font-size:11px;padding:4px 10px;}
+      .ecards{grid-template-columns:1fr;gap:12px;margin-top:28px;}
+      .ecard{padding:20px 16px;border-radius:14px;}
+      .edschool{font-size:18px;}
+      .ednote{font-size:12px;}
+      .ccards{flex-direction:column;gap:10px;margin-top:24px;}
+      .cc{padding:12px 14px;border-radius:12px;}
+      .ccico{width:34px;height:34px;font-size:16px;}
+      .traits{margin-top:0;}
+      .trow{padding:14px 0;gap:14px;}
+      .tname{font-size:17px;}
+      .tdesc{font-size:13px;}
+      .stag{margin-bottom:14px;}
+      .marquee-wrap{padding:12px 0;}
+      .mi{font-size:10px;padding:0 20px;}
+    }
+  </style>
+</head>
+<body>
+<div id="cur"></div><div id="ring"></div>
+
+<nav id="nav">
+  <a class="nlogo" href="#">
+    <div class="nlogo-img" id="nli"></div>
+    <div class="nlogo-txt">Siddharth Balaji<span>Product Designer</span></div>
+  </a>
+  <ul class="nlinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#lulu">Brand</a></li>
+    <li><a href="#contact" class="ncta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hl">
+    <div class="eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-txt">Product · Visual · Motion</div></div>
+    <h1 class="htitle">Design that<br><em>moves</em><br>people.</h1>
+    <p class="hdesc">I'm Siddharth — a product-focused visual designer blending UI/UX, illustration, and motion graphics into experiences as purposeful as they are beautiful.</p>
+    <div class="hactions">
+      <a href="#experience" class="btn-ink">See My Work <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+      <a href="#contact" class="btn-ghost">Let's talk →</a>
+    </div>
+  </div>
+  <div class="hr">
+    <div class="hr-inner">
+      <div class="roles">
+        <div class="role-pill"><span class="rdot" style="background:#c4622d"></span>UI / UX Design</div>
+        <div class="role-pill"><span class="rdot" style="background:#b89a5e"></span>Motion Graphics</div>
+        <div class="role-pill"><span class="rdot" style="background:#e8a87c"></span>Illustration</div>
+        <div class="role-pill"><span class="rdot" style="background:#888"></span>Graphic Design</div>
+        <div class="role-pill"><span class="rdot" style="background:#aaa"></span>AI-Enhanced Design</div>
+      </div>
+      <div class="hstats">
+        <div class="hstat"><div class="hsn">4+</div><div class="hsl">Years Experience</div></div>
+        <div class="hstat"><div class="hsn">MA</div><div class="hsl">Coventry University</div></div>
+        <div class="hstat"><div class="hsn">3</div><div class="hsl">Roles & Internships</div></div>
+      </div>
+    </div>
+    <div class="logo-bg" id="logobg"></div>
+  </div>
+</div>
+
+<div class="marquee-wrap">
+  <div class="mtrack">
+    <div class="mi"><span class="md"></span>UI / UX Design</div><div class="mi"><span class="md"></span>Motion Graphics</div><div class="mi"><span class="md"></span>After Effects</div><div class="mi"><span class="md"></span>Illustration</div><div class="mi"><span class="md"></span>Figma</div><div class="mi"><span class="md"></span>Blender</div><div class="mi"><span class="md"></span>AI-Augmented Design</div><div class="mi"><span class="md"></span>Storyboarding</div><div class="mi"><span class="md"></span>Framer</div><div class="mi"><span class="md"></span>Coventry University MA</div><div class="mi"><span class="md"></span>Clip Studio Paint</div><div class="mi"><span class="md"></span>MidJourney</div>
+    <div class="mi"><span class="md"></span>UI / UX Design</div><div class="mi"><span class="md"></span>Motion Graphics</div><div class="mi"><span class="md"></span>After Effects</div><div class="mi"><span class="md"></span>Illustration</div><div class="mi"><span class="md"></span>Figma</div><div class="mi"><span class="md"></span>Blender</div><div class="mi"><span class="md"></span>AI-Augmented Design</div><div class="mi"><span class="md"></span>Storyboarding</div><div class="mi"><span class="md"></span>Framer</div><div class="mi"><span class="md"></span>Coventry University MA</div><div class="mi"><span class="md"></span>Clip Studio Paint</div><div class="mi"><span class="md"></span>MidJourney</div>
+  </div>
+</div>
+
+<section id="about" class="about-sec">
+  <div class="agrid">
+    <div class="rv">
+      <div class="stag"><div class="sline"></div><div class="stxt">About Me</div></div>
+      <h2 class="stitle">Visual storytelling<br>meets <em>purposeful</em> design.</h2>
+      <div style="height:32px"></div>
+      <div class="aquote">"I integrate AI tools into design processes to enhance ideation, prototyping, and production efficiency."</div>
+      <p class="abody">I'm a product-focused visual designer with a unique background spanning UI/UX, graphic design, illustration, and motion graphics. My MA in Illustration &amp; Animation from Coventry University sharpened my craft and storytelling instincts, while my Computer Science engineering degree gives me a strong technical foundation.<br><br>I bring a detail-driven approach that balances aesthetics, usability, and innovation — and I'm fluent in the latest AI tools reshaping how we design.</p>
+      <div class="acontacts">
+        <a href="mailto:sidofficial7801@gmail.com" class="acrow"><div class="acico">✉</div>sidofficial7801@gmail.com</a>
+        <a href="tel:+917338902566" class="acrow"><div class="acico">📞</div>+91 73389 02566</a>
+        <a href="https://www.linkedin.com/in/siddharthbalaji/" target="_blank" class="acrow"><div class="acico"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>linkedin.com/in/siddharthbalaji</a>
+      </div>
+    </div>
+    <div class="rv d2">
+      <div class="traits">
+        <div class="trow"><div class="tnum">01</div><div><div class="tname">Motion-First Thinker</div><div class="tdesc">Animation and motion graphics aren't an afterthought — they're central to how I communicate ideas and emotion in design.</div></div></div>
+        <div class="trow"><div class="tnum">02</div><div><div class="tname">AI-Augmented Creator</div><div class="tdesc">I actively integrate MidJourney, Adobe Firefly, Runway, and Claude into my workflow to accelerate ideation and push creative limits.</div></div></div>
+        <div class="trow"><div class="tnum">03</div><div><div class="tname">Storyteller at Heart</div><div class="tdesc">From storyboarding animation series to crafting social video ads, I design narratives — not just interfaces.</div></div></div>
+        <div class="trow"><div class="tnum">04</div><div><div class="tname">Cross-Disciplinary</div><div class="tdesc">With roots in computer science and a master's in illustration, I bridge technical constraints with creative ambition.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="exp-sec">
+  <div class="rv">
+    <div class="stag"><div class="sline"></div><div class="stxt">Experience</div></div>
+    <h2 class="stitle">Where I've made<br>an <em>impact.</em></h2>
+  </div>
+  <div class="elist">
+    <div class="eitem rv">
+      <div><div class="edate">2024</div><div class="eco">The Place to be Gallery</div><div class="etype">Internship</div></div>
+      <div><div class="erole">Animation Artist</div>
+        <ul class="ebullets">
+          <li>Developed and executed animation concepts and storyboarding for an original animation series, laying a strong narrative and visual foundation for upcoming episodes.</li>
+          <li>Collaborated cross-functionally with teams on a Virtual Art Gallery, contributing to spatial design, interactive flows, and digital integration.</li>
+        </ul>
+        <div class="etags"><span class="etag">Animation</span><span class="etag">Storyboarding</span><span class="etag">Virtual Gallery</span><span class="etag">Collaboration</span></div>
+      </div>
+    </div>
+    <div class="eitem rv">
+      <div><div class="edate">2021 – 2022</div><div class="eco">Expertify</div><div class="etype">Freelance</div></div>
+      <div><div class="erole">Motion Graphic Designer</div>
+        <ul class="ebullets">
+          <li>Led a motion graphic project for a professional Udemy group, resulting in a 15% increase in course engagement metrics.</li>
+          <li>Delivered high-quality, consistent work that reduced editing time by one-third and streamlined project delivery timelines.</li>
+        </ul>
+        <div class="etags"><span class="etag">Motion Graphics</span><span class="etag">After Effects</span><span class="etag">E-Learning</span><span class="etag">+15% Engagement</span></div>
+      </div>
+    </div>
+    <div class="eitem rv">
+      <div><div class="edate">2021</div><div class="eco">Chefathome Foodtech LLP</div><div class="etype">Internship</div></div>
+      <div><div class="erole">Motion Graphics Designer</div>
+        <ul class="ebullets">
+          <li>Managed product animations and motion graphic storyboarding, enhancing average viewer retention by 10–15 seconds per video.</li>
+          <li>Crafted video advertisements for 'Zang' on YouTube and Instagram, driving a 25% rise in brand awareness via user engagement.</li>
+          <li>Produced promotional materials with creative copywriting and photo editing, boosting product visibility across digital platforms.</li>
+        </ul>
+        <div class="etags"><span class="etag">Motion Graphics</span><span class="etag">Storyboarding</span><span class="etag">Social Ads</span><span class="etag">+25% Brand Awareness</span><span class="etag">Copywriting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-sec">
+  <div class="rv">
+    <div class="stag"><div class="sline" style="background:var(--accent-l)"></div><div class="stxt" style="color:var(--accent-l)">Skills & Tools</div></div>
+    <h2 class="stitle" style="color:var(--warm)">My creative <em style="color:var(--accent-l)">arsenal.</em></h2>
+  </div>
+  <div class="sgrid">
+    <div class="sgroup rv"><div class="sgico">🎨</div><div class="sgtitle">Design & UI/UX</div><div class="spills"><span class="spill">Figma</span><span class="spill">Framer</span><span class="spill">Uizard</span><span class="spill">Adobe Illustrator</span><span class="spill">Adobe Photoshop</span><span class="spill">Clip Studio Paint</span></div></div>
+    <div class="sgroup rv d1"><div class="sgico">🎬</div><div class="sgtitle">Motion & 3D</div><div class="spills"><span class="spill">After Effects</span><span class="spill">Premiere Pro</span><span class="spill">Blender</span><span class="spill">Autodesk Maya</span><span class="spill">Unreal Engine</span><span class="spill">Unity</span><span class="spill">Runway</span></div></div>
+    <div class="sgroup rv d2"><div class="sgico">🤖</div><div class="sgtitle">AI & Emerging Tools</div><div class="spills"><span class="spill">MidJourney</span><span class="spill">Adobe Firefly</span><span class="spill">DALL-E</span><span class="spill">Claude</span><span class="spill">Runway Gen</span><span class="spill">Zapier</span></div></div>
+  </div>
+</section>
+
+<section id="education" class="edu-sec">
+  <div class="rv">
+    <div class="stag"><div class="sline"></div><div class="stxt">Education</div></div>
+    <h2 class="stitle">The foundation of<br>my <em>craft.</em></h2>
+  </div>
+  <div class="ecards">
+    <div class="ecard rv"><div class="edico">🎓</div><div class="edschool">Coventry University</div><div class="eddeg">MA — Illustration &amp; Animation</div><div class="eddate">Sept 2023 — Sept 2024 · Coventry, UK</div><div class="ednote">Modules in "Collaboration in Practice" and "Professional Context" built strong team management and professional design practice skills.</div></div>
+    <div class="ecard rv d2"><div class="edico">💻</div><div class="edschool">Chennai Institute of Technology</div><div class="eddeg">BE — Computer Science &amp; Engineering</div><div class="eddate">Jul 2019 — Jul 2023 · Chennai, India</div><div class="ednote">"Engineering Graphics" was especially relevant — bridging technical precision with visual communication, forming the backbone of my design thinking.</div></div>
+  </div>
+</section>
+
+<section id="lulu" class="lulu-sec">
+  <div class="rv">
+    <div class="stag"><div class="sline" style="background:var(--accent-l)"></div><div class="stxt" style="color:var(--accent-l)">Personal Brand</div></div>
+    <h2 class="stitle" style="color:var(--warm)">The mark behind<br>the <em style="color:var(--accent-l)">name.</em></h2>
+    <p class="sdesc" style="color:rgba(255,255,255,.4);margin-top:18px;">LULU — My Personal brand built on reflection, duality, and the poetry of Japanese form.</p>
+  </div>
+
+  <div class="lulu-grid">
+
+    <!-- Col 1: ル Original -->
+    <div class="lulu-col d1-lulu rv">
+      <div class="lcol-num">01 · Origin</div>
+      <img class="lcol-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF0AAABbCAYAAAARKIneAAAE/klEQVR4nO2dW08TQRSAT43vvPIClJZAaIAQCKG0aoKaGCERL9FgvP0CjQlRBCoGxSjwoP4CHxCtJICJARJBjUYjaoAnICHckyb8i/Wp2JZud2Z2zszZy/dU6HRm9pvTM7Pb2TYAnOwnE0bm323DM7C0tBTgrcfLcMuKRqPGh7unC5ZpHZiAtbU1fyBMEBKTG+2FKO4c9OXncER3B9LsJxNGTU0N82A6GSHpWNE7nzgP+8mE4fYBEJYnO8VY1eemNCWcXmRLsKov/Q7gGWwKRCKRQ31WktNli3LSAHzpv3jof7akq472fFAWn9m3zMfKVi+U5WBQWlpqery2pVOY4CgO6J/hm6bPkVmnp6EwiHYxC4KSkhIDQLF0zIikGO25/B25BQCSpFOYUKnAMvjK04sTIlKUSCTCdGzSpFOIdt0Dmm9Nng9yE6lT4RlwLdLdNqGWl5czt1lXV2dIlU4hxejg17NrzGU/9Z5zZ3pRGe0ibUmX3jY8w1SOtbNOiXYepEun8iF1Y2Mj2aWp1vQSDofRon363ln+DilCq/SfT6/qbF4bKNKp5GHdJ0tmaF+9VFZWem5C1S79++MrqPVTjHY06RiR6ZZo1x7pKqAW7SSke2mb3qknU7jSWwcmMKvngnXCxmZlZSWAKp3Szl3sCZsHEukFAKCpqckzKYaM9I9dZ9DboDKhkpHOi5OjHV06NTkyoz0ajXLVlXZBKtKDwaDQQejC6jYgM0hJX3h+XXcXlEBKuipkpJja2lquOmK9bw8eO166rhQz19fBVX5ra+ugn46XDgBw/uU892t0Lh+VSG/pGWMu29DQwC1jYWFBabTHYjGuPh5LJLP+ViJ9e3ubWcrM/TbMrmQhGu2Td05yld/Y2Mg6flekFwB1uV1GWnKNdFGwc3u+YPC8dB5kDZCrpIummLKyMkuZVVVV3MLN+uMq6aL8HrphWebbwGVp7ZGUHgqFhN/GGBOqSFop1A+S0ouKipS3aSZWRHhz92jB50lKn+1ut/V6WdEuOnHu7u4WbJ+kdF2Y3VbOg1WUA7hYevvIrPBr7SwNraIcwMXSFxcX0b8qKxfWtOZa6ao5OzTNXFaJ9Hg8ruUyqqrrMe0js7C8vMzclhLpE7dbVTSjDd5U5vr0gh3tIvWTlH7h1WfdXWBCdEBJSk+lUlLro7ZXHl26yBJsb2+P1AalXE70j9t6/VFJ/fAMjV2vIZVK2QoKkukFAxkp5tSTKdvCAZAjncouWRk0d48yneKzQC7SRfawsCIa7ccSSWnCARCli56Fqt7DYkXrwMShLRR2QZNO9Sw0+uANc9nizsEAxi08KNIp5/KdnR0miZhnsqRy+vGH73V3AQDwLx2Q+BA3jcoduPn6Get9m7W7FgupS8b6+nph4R0v5mR2hRuVAy6toXA4bNj5/hYd+8z3kwmjpWeMa4OrDKQ1Znfy1H3/kEqkTKS+cD5sS7cr/OTjSbtdcBzC0kOhkJTfpFhdXfVUlAMI5vR4PG7IOOP0WlpJo+2bm70qHIAjvQSDQWk/cePFPJ4JU7TJvJai6qyPMpa/oiWzMS+nlEzySsC4SugL/8+BCMzLsb7wbAKYsk/0j8P6+rovPIdARUWF8WOwU3rFfnSbEwAAqK6uNr4+uiSlQl+2NVmC7KSaeN872Nzc9IUzcEgSr3g/svkRXjL6ssXhPjnyZSOTvnzLcu+8Dzv/AHKF82P6nwUWAAAAAElFTkSuQmCC" alt="ル upright">
+      <div class="lcol-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 4 L12 20 M6 14 L12 20 L18 14" stroke="rgba(232,168,124,0.4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="lcol-title">The Origin Glyph</div>
+      <div class="lcol-body">The Japanese katakana <strong>ル</strong> (lu) is the phonetic seed of LULU. which is repeated to visually form <strong>ル</strong><strong>ル</strong>, representing ‘Lulu’</div>
+    </div>
+
+    <!-- Col 2: ル Reflected -->
+    <div class="lulu-col d2-lulu rv">
+      <div class="lcol-num">02 · Reflect</div>
+      <img class="lcol-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF0AAABbCAYAAAARKIneAAAFTElEQVR4nO2dW0tcVxTHl0M+hDDj6OiIOg6CDGOnTlvIraW3NMaE2hs0H6BJqUjSYm6N6Y2kJU3fQ0gLttCkSWiTpjWm1Eu91BdRRAQVEfLmRzh5CDPMOHPO7L3PWnuvc/mBL3LO3nt+5z/r7HMdgBBUnowOW7WWqdMxEL+Ty+Ws3z4+UPa/7NAN2Nraquo3lO4CkVTXD4xUOA6lKyAiu5Td4kPpgrS0tFiTl95RXr9UfChdANlk21Go86F0B7Bkl/LimZ/DpFejqanJ+u+r98naD6XvgiLdAAB9V8dgenq6DiCUXgaF8HDK6AC28GqyCwReeiqVsh6dPYLWnpPsAoGW3tnZaY2d6UNp6/lPf4L19XUhn4GWjlVSRNJdSmClYwh/67u/YGZmRtphIKVjCM8MXoft7W0lf3vcdh5EZMvJbiJYA/EKblPuVjhAwKRzEA5gQHo0GrWoDrUpyQ7dQGtLa00vlf1kdNjCSo4IPT09yhv6zSt/2l56U0FL0hsaGoyn++4nLyuvOzc3hxoO8qQ7ydaV9kQiobzBKcZHmnTT6S4w/eV7podQBpl0UeFuUkgN1bcQXXo6nZaq39QpjEaj7DYqqvS2tjbr7+HD0utRionH40rrUe5r0KTH43HrnwvHlNb9/8pxrGFUcPvkfrK2VUGZvWSzWeve4CsYTbGAekblOumxWAxFOJeZjg5cSe/o6LDmL3+INJTgoCw9mUxa4+f6MccCsVjMeNp1HKwpS58YGcAcBwAAYH9ruJYsJelcP4xXkJZOLTwIG1RKei6X87WQ1775Q0s/wtITiUTFIx5UmEr7wsKClvP7wtK5nanzMkLS3SRPdQrW1dXl21JWU3pzc7Nr4Ue+fyS97sPPDql2y56a0qe+eFep4dKET01NBfKmJjscpaseIWId1bndoeqajcjiKF3lCNFOuM4r/wV2dnZ0dymErXSVlFGIdZN20VuXdYN2EeOF4dGay5hIO0eqSldJ19raGpnQTCbjq+kjStKpE/z70KuUzWunQjr1IXhYYhCSriKx/9q4dD9+OvtYJr2xsVHLB5ucnNSW9qM/PNbVlTBl0me+/kBqZd2lQiXtExMTwmPs7e3VEjpjDwVwrO23TuzT0k9Remtrq6sXx+iiu7vb87W9KP3fi29r71xlw90/9TrFULQSiGeOnjt10/QQyvCkdNkd6ubmJqv9RwTA/YvA3MBth6rjeMCTSQfw9sESC+k60r7/4m3qLoRhIV0VmbQvLS2xKWNspHOq7alUirR0RZLJpGdrIxWYbzqqRoTi7ltV+q6OSa8jU2K4fJvYlBcAKL5Cz++wkq4KxfQxn8+TlV120qlLwL7Pbwkt9+tHe8nGwE66KqJpX15eNl7CWErnssOjOo3MUjo1L539RWg5qtPIbKUfvHRHeh3RErO6umr0m8RW+uLiIosSQzEzYitdFVFJmcHr1EOxRVq6zp0cZV+qL7LEIPLG5QfCC3O77GUHdknAbi8yPz8vvMVNXPaiTLupqalweeEyd/YDQtJNC1fpX7QkHPr2IWp7Ivhu9iLL7Oys9kDVlG465QWoz7XrbC8CwEesE5Tn2nV/fseke2Fj1ILjrRq20kVPCumEMgSi97FjbERb6aZPCulG5j52txSll6aIc1mhnD7qaq8i6ZyFF6gfGKkr/GG3i9meHewFy5DP5y2na5siUnXc0uEr6aW0t7dbj88fLfufqCRR8arSfXtEurKyUixBudM/AsCznyzG7EO1tgfid442Njbq6gdGTA+jiG/LCwbpdLrmq8n7r41LPxcbSpek2i87ytb2p7Y94m+cgMR2AAAAAElFTkSuQmCC" alt="ル reflected">
+      <div class="lcol-arrow">
+        <div class="rot-badge">180°</div>
+        <svg class="rot-arc-svg" width="64" height="44" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- tail tick at left (start) -->
+          <path class="rot-arc"
+            d="M8 28 L8 38"
+            stroke="var(--accent-l)" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- semicircle arc: left (9 o'clock) → right (3 o'clock), sweeping over the top -->
+          <path class="rot-arc"
+            d="M8 38 A24 24 0 0 1 56 38"
+            stroke="var(--accent-l)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- arrowhead at right end (56,38) pointing downward -->
+          <path class="rot-arc arc-delay"
+            d="M48 30 L56 38 L64 30"
+            stroke="var(--accent-l)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="lcol-title">The 180° Reflection</div>
+      <div class="lcol-body">Rotate <strong>ル</strong> exactly 180° and place it below the original. Two halves that slot together — like a reflection in still water.</div>
+    </div>
+
+    <!-- Col 3: ルル Combined -->
+    <div class="lulu-col d3-lulu lc-result rv">
+      <div class="lcol-num">03 · Mark</div>
+      <img class="lcol-img" src="data:image/png;base64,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" alt="ルル LULU combined">
+      <div class="lcol-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12 L19 12 M13 6 L19 12 L13 18" stroke="rgba(232,168,124,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="lcol-title">ルル · LULU</div>
+      <div class="lcol-body">Together they read <strong>ルル</strong>. My personal branding logo originates from my alias ‘Lulu’</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact" class="contact-sec">
+  <div class="stag"><div class="sline" style="background:var(--accent-l)"></div><div class="stxt" style="color:var(--accent-l)">Contact</div></div>
+  <h2 class="stitle" style="color:var(--warm);margin-bottom:16px;">Let's create something<br><em style="color:var(--accent-l)">remarkable</em> together.</h2>
+  <p class="sdesc" style="color:rgba(255,255,255,.45);margin:0 auto;">Open to freelance, full-time roles, and exciting collaborations. I'd love to hear what you're building.</p>
+  <div class="ccards">
+    <a href="mailto:sidofficial7801@gmail.com" class="cc"><div class="ccico">✉️</div><div><div class="ccsub">Email</div><div>sidofficial7801@gmail.com</div></div></a>
+    <a href="https://www.linkedin.com/in/siddharthbalaji/" target="_blank" class="cc"><div class="ccico"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div><div><div class="ccsub">LinkedIn</div><div>in/siddharthbalaji</div></div></a>
+    <a href="tel:+917338902566" class="cc"><div class="ccico">📞</div><div><div class="ccsub">Phone</div><div>+91 73389 02566</div></div></a>
+  </div>
+</section>
+
+<footer>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="flogo" id="fli"></div>
+    <div class="ftxt">© 2025 Siddharth Balaji. All rights reserved.</div>
+  </div>
+  <div class="ftxt">sidofficial7801@gmail.com · MA Illustration &amp; Animation</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const LOGO = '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';
+
+// inject logo everywhere
+['nli','logobg','fli'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el)return;
+  const img=document.createElement('img');
+  img.src='data:image/png;base64,'+LOGO;
+  img.style.cssText='width:100%;height:100%;object-fit:cover;';
+  el.appendChild(img);
+});
+
+// cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=(mx-4)+'px';cur.style.top=(my-4)+'px';});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=(rx-16)+'px';ring.style.top=(ry-16)+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+// nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>50));
+
+// scroll reveal
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// LULU section: staggered fade-in on scroll
+(function(){
+  const cols = document.querySelectorAll('.lulu-col');
+  const arcs = document.querySelectorAll('.rot-arc');
+  let fired = false;
+  const obs = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting && !fired) {
+        fired = true;
+        cols.forEach((col, i) => setTimeout(() => col.classList.add('drawn'), i * 380));
+        setTimeout(() => arcs.forEach(a => a.classList.add('drawn')), 500);
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.15 });
+  const sec = document.getElementById('lulu');
+  if (sec) obs.observe(sec);
+})();
+</script>
+</body>
+</html>
